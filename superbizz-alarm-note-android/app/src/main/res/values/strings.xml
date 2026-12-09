@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Superbizz Alarm Note</string>
+    <string name="alarm_channel_name">Work Schedule Alarms</string>
+    <string name="alarm_channel_desc">Urgent scheduled task alarms with action notes</string>
+    <string name="pre_alert_channel_name">Pre-Alert Reminders</string>
+    <string name="pre_alert_channel_desc">Early warnings before upcoming tasks</string>
+    <string name="review_channel_name">Daily Summary</string>
+    <string name="review_channel_desc">End-of-day task completion review</string>
+</resources>

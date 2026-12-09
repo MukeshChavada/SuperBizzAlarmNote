@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Alarm clock bell & note card icon -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M54,26 C40.7,26 30,36.7 30,50 L30,66 L24,72 L24,75 L84,75 L84,72 L78,66 L78,50 C78,36.7 67.3,26 54,26 Z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M48,78 C48,81.3 50.7,84 54,84 C57.3,84 60,81.3 60,78 Z" />
+    <!-- Top bell knob -->
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M50,21 h8 v6 h-8 z" />
+    <!-- Emerald checkmark badge -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M71,62 m-13,0 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65.5,62.2 L69.2,65.9 L77.0,58.1 L79.0,60.1 L69.2,69.9 L63.5,64.2 Z" />
+</vector>

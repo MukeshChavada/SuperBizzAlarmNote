@@ -1,0 +1,224 @@
+<Window x:Class="SuperbizzAlarmNote.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Superbizz Alarm Note — Work Schedule &amp; Smart Alarms"
+        Width="960"
+        Height="680"
+        MinWidth="780"
+        MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header Bar -->
+        <Border Grid.Row="0" Background="#0F172A" Padding="20,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#F59E0B" CornerRadius="8" Width="34" Height="34" Margin="0,0,12,0">
+                        <TextBlock Text="⏰" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel>
+                        <TextBlock Text="Superbizz Alarm Note" Foreground="White" FontSize="18" FontWeight="Bold"/>
+                        <TextBlock x:Name="HeaderSubtitle" Text="Today's Step-by-Step Work Schedule" Foreground="#94A3B8" FontSize="12"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <CheckBox x:Name="RecordingModeToggle"
+                              Content="Recording / Meeting Safe Mode (Silent)"
+                              Foreground="#FDE68A"
+                              FontWeight="SemiBold"
+                              VerticalAlignment="Center"
+                              Margin="0,0,16,0"
+                              Checked="OnRecordingModeChanged"
+                              Unchecked="OnRecordingModeChanged"/>
+                    <Button Content="+ Add Work Alarm"
+                            Click="OnAddTaskClick"
+                            Background="#F59E0B"
+                            Foreground="#0F172A"
+                            FontWeight="Bold"
+                            BorderThickness="0"
+                            Padding="14,8"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Tabs -->
+        <TabControl x:Name="MainTabs" Grid.Row="1" Margin="14" Background="Transparent" BorderThickness="0">
+
+            <!-- TAB 1: TODAY -->
+            <TabItem Header="  Today Timeline  " FontSize="14" FontWeight="SemiBold">
+                <Grid Margin="4,12,4,4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Summary Card -->
+                    <Border Grid.Row="0" Background="#1E293B" CornerRadius="14" Padding="18" Margin="0,0,0,14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock x:Name="TodayDateText" Text="Wednesday, Dec 9" Foreground="#94A3B8" FontSize="12"/>
+                                <TextBlock x:Name="TodayProgressText" Text="0 / 0 Tasks Done" Foreground="White" FontSize="22" FontWeight="Bold" Margin="0,2,0,8"/>
+                                <ProgressBar x:Name="TodayProgressBar" Height="8" Minimum="0" Maximum="100" Value="0" Foreground="#10B981" Background="#334155" BorderThickness="0" Width="380" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="NextUpText" Text="Next up: None scheduled" Foreground="#CBD5E1" FontSize="13" Margin="0,8,0,0"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                <TextBlock Text="Running late? Shift Today:" Foreground="#94A3B8" FontSize="11" HorizontalAlignment="Right" Margin="0,0,0,6"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Content="+15m" Click="OnShift15Click" Background="#334155" Foreground="White" BorderThickness="0" Margin="0,0,6,0"/>
+                                    <Button Content="+30m" Click="OnShift30Click" Background="#334155" Foreground="White" BorderThickness="0" Margin="0,0,6,0"/>
+                                    <Button x:Name="ResetShiftButton" Content="Reset Shift" Click="OnResetShiftClick" Visibility="Collapsed" Background="#F59E0B" Foreground="#0F172A" FontWeight="Bold" BorderThickness="0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Timeline List -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="TodayListPanel"/>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 2: ROUTINES & TEMPLATES -->
+            <TabItem Header="  Routines &amp; All Alarms  " FontSize="14" FontWeight="SemiBold">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="4,12,4,4">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <TextBlock Text="Reusable Routine Templates" FontSize="18" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                            <Button Content="Save Current Schedule as Template"
+                                    Click="OnSaveCurrentTemplateClick"
+                                    HorizontalAlignment="Right"
+                                    Background="#1E293B"
+                                    Foreground="White"
+                                    BorderThickness="0"/>
+                        </Grid>
+                        <StackPanel x:Name="TemplatesListPanel" Margin="0,0,0,18"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <TextBlock x:Name="AllTasksHeaderText" Text="All Scheduled Alarms" FontSize="18" FontWeight="Bold" Foreground="#0F172A"/>
+                            <TextBlock x:Name="FreeQuotaLabel" Text="" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#475569" FontWeight="SemiBold"/>
+                        </Grid>
+                        <StackPanel x:Name="AllTasksListPanel"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 3: HISTORY -->
+            <TabItem Header="  Tickmark History  " FontSize="14" FontWeight="SemiBold">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="4,12,4,4">
+                    <StackPanel>
+                        <Border Background="#0F172A" CornerRadius="14" Padding="18" Margin="0,0,0,14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                    <TextBlock x:Name="HistoryWeekRateText" Text="0%" Foreground="White" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="7-Day Completion Rate" Foreground="#94A3B8" FontSize="12"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                    <TextBlock x:Name="HistoryOnTimeText" Text="0" Foreground="#10B981" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Done on Time (7d)" Foreground="#94A3B8" FontSize="12"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                    <TextBlock x:Name="HistoryStreakText" Text="0d" Foreground="#F59E0B" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Active Streak" Foreground="#94A3B8" FontSize="12"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="Select Day (Last 14 Days)" FontWeight="Bold" Foreground="#334155" Margin="0,0,0,8"/>
+                        <WrapPanel x:Name="HistoryDaysPanel" Margin="0,0,0,14"/>
+
+                        <TextBlock x:Name="HistoryDayHeaderText" Text="Tickmark Log" FontSize="16" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,8"/>
+                        <StackPanel x:Name="HistoryLogsPanel"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 4: SETTINGS & PRO -->
+            <TabItem Header="  Settings &amp; Pro ($2/yr)  " FontSize="14" FontWeight="SemiBold">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="4,12,4,4">
+                    <StackPanel>
+                        <!-- Pro Card -->
+                        <Border Background="#0F172A" CornerRadius="16" Padding="20" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock x:Name="ProStatusTitle" Text="14-Day Free Pro Trial" Foreground="#F59E0B" FontSize="18" FontWeight="Bold"/>
+                                <TextBlock Text="No serial numbers needed — licensed directly through your Microsoft Store account.&#x0a;• Unlimited daily schedule alarms &amp; notes&#x0a;• Reusable routine templates &amp; Voice TTS readout&#x0a;• Early pre-alerts before important outside errands"
+                                           Foreground="#E2E8F0"
+                                           Margin="0,8,0,12"
+                                           LineHeight="20"/>
+                                <TextBlock x:Name="StoreStatusMessage" Text="" Foreground="#FDE68A" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="UpgradeStoreButton"
+                                            Content="Subscribe on Microsoft Store ($2.00 / year)"
+                                            Click="OnPurchaseStoreProClick"
+                                            Background="#F59E0B"
+                                            Foreground="#0F172A"
+                                            FontWeight="Bold"
+                                            BorderThickness="0"
+                                            Margin="0,0,10,0"/>
+                                    <Button Content="Refresh Store License"
+                                            Click="OnRefreshStoreLicenseClick"
+                                            Background="#1E293B"
+                                            Foreground="White"
+                                            BorderBrush="#334155"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Windows Startup & Tray -->
+                        <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="16" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="Windows Behavior &amp; Alarm Check" FontSize="16" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,10"/>
+                                <CheckBox x:Name="StartupToggle" Content="Launch automatically in System Tray when Windows starts" Click="OnStartupToggleClick" Margin="0,0,0,10"/>
+                                <CheckBox x:Name="EodReviewToggle" Content="Show daily check-in summary at 9:00 PM" Click="OnEodToggleClick" Margin="0,0,0,10"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBlock Text="Default Snooze (minutes):" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <ComboBox x:Name="DefaultSnoozeCombo" Width="100" SelectionChanged="OnDefaultSnoozeChanged"/>
+                                </StackPanel>
+                                <Button Content="Test Alarm Popup in 5 Seconds"
+                                        Click="OnTestAlarmClick"
+                                        HorizontalAlignment="Left"
+                                        Background="#1E293B"
+                                        Foreground="White"
+                                        BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Offline JSON Backup -->
+                        <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="16">
+                            <StackPanel>
+                                <TextBlock Text="Offline Schedule Backup" FontSize="16" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
+                                <TextBlock Text="Export or restore your schedule, templates, and tickmark history anytime as a local JSON file." Foreground="#475569" Margin="0,0,0,10"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Export Backup (.json)" Click="OnExportBackupClick" Margin="0,0,10,0"/>
+                                    <Button Content="Import Backup (.json)" Click="OnImportBackupClick"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>

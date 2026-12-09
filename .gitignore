@@ -1,0 +1,24 @@
+# Ready-to-run build outputs (keep repo lightweight)
+Ready-To-Run/
+
+# Android build & local config
+superbizz-alarm-note-android/.gradle/
+superbizz-alarm-note-android/**/build/
+superbizz-alarm-note-android/local.properties
+superbizz-alarm-note-android/.idea/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+*.jks
+
+# Windows .NET / Visual Studio build & user files
+superbizz-alarm-note-windows/**/bin/
+superbizz-alarm-note-windows/**/obj/
+superbizz-alarm-note-windows/.vs/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
